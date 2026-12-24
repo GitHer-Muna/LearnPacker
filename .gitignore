@@ -1,0 +1,15 @@
+# Packer cache and generated files
+.packer.d/
+packer_cache/
+*.log
+
+# Local environment-specific variables
+*.pkrvars.hcl
+
+# Credentials and private keys
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+
