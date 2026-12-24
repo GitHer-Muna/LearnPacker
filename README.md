@@ -25,14 +25,72 @@ After verifying the installed tools, Packer generalizes the VM and captures it a
 
 ```text
 LearnPacker/
-├── packer/
-│   ├── plugins.pkr.hcl
-│   ├── variables.pkr.hcl
-│   ├── source.pkr.hcl
-│   ├── build.pkr.hcl
-│   └── lab.pkrvars.example.hcl
-├── scripts/
-│   └── install-tools.sh
-├── docs/
-├── .gitignore
-└── README.md
+|-- packer/
+|   |-- plugins.pkr.hcl
+|   |-- variables.pkr.hcl
+|   |-- source.pkr.hcl
+|   |-- build.pkr.hcl
+|   |-- lab.pkrvars.example.hcl
+|-- scripts/
+|   |-- install-tools.sh
+|-- docs/
+|-- .gitignore
+|-- README.md
+```
+
+### Prerequisites
+
+- Packer installed
+- Azure CLI installed
+- An Azure subscription
+- Appropriate permissions on the target resource group
+
+### Build instructions
+
+1. Authenticate with Azure:
+
+```cmd
+az login
+```
+
+2. Navigate to the Packer directory:
+
+```cmd
+cd packer
+```
+
+3. Initialize Packer:
+
+```cmd
+packer init .
+```
+
+4. Copy the example variables file and update its values:
+
+```cmd
+copy lab.pkrvars.example.hcl lab.pkrvars.hcl
+```
+
+5. Validate the configuration:
+
+```cmd
+packer validate -var-file="lab.pkrvars.hcl" .
+```
+
+6. Build the image:
+
+```cmd
+packer build -var-file="lab.pkrvars.hcl" .
+```
+
+### Verify the image
+
+```cmd
+az image show --resource-group YOUR_RESOURCE_GROUP --name packer-ubuntu-nginx-001 --output json
+```
+
+### Learning notes
+
+This project helped me understand Packer templates, plugins, variables, Azure builders, shell provisioners, VM generalization, image capture, and temporary resource cleanup.
+
+More projects and improvements will be added as I continue learning Packer.
