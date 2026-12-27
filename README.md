@@ -8,9 +8,9 @@ This repository documents my practical learning journey with Packer, starting wi
 
 In this project, I used HashiCorp Packer to create a custom Ubuntu 24.04 LTS image on Azure.
 
-The process starts with an existing Ubuntu base image. Packer creates a temporary Azure VM, connects through SSH, and runs a Bash provisioning script to install Nginx, Git, curl, and jq.
+The process starts with an existing Ubuntu base image. Packer creates a temporary Azure VM, connects through SSH, and runs Bash provisioning scripts to install Nginx, Git, curl, and jq, and configure a custom Nginx welcome page.
 
-After verifying the installed tools, Packer generalizes the VM and captures it as an Azure Managed Image.
+After verifying the installed tools and website, Packer generalizes the VM and captures it as an Azure Managed Image. I also added a manifest post-processor to record build information.
 
 ### Tools and technologies
 
@@ -33,7 +33,7 @@ LearnPacker/
 |   |-- lab.pkrvars.example.hcl
 |-- scripts/
 |   |-- install-tools.sh
-|-- docs/
+|   |-- configure-website.sh
 |-- .gitignore
 |-- README.md
 ```
@@ -86,11 +86,15 @@ packer build -var-file="lab.pkrvars.hcl" .
 ### Verify the image
 
 ```cmd
-az image show --resource-group YOUR_RESOURCE_GROUP --name packer-ubuntu-nginx-001 --output json
+az image show --resource-group YOUR_RESOURCE_GROUP --name YOUR_IMAGE_NAME --output json
 ```
+
+### Testing
+
+I deployed a test VM using the generated Azure Managed Image and verified that the custom Nginx website was accessible over HTTP. After testing, I deleted the temporary VM and its related resources to avoid unnecessary Azure costs.
 
 ### Learning notes
 
-This project helped me understand Packer templates, plugins, variables, Azure builders, shell provisioners, VM generalization, image capture, and temporary resource cleanup.
+This project helped me understand Packer templates, plugins, variables, Azure builders, shell provisioners, custom website configuration, manifest post-processors, VM generalization, image capture, and temporary resource cleanup.
 
 More projects and improvements will be added as I continue learning Packer.
