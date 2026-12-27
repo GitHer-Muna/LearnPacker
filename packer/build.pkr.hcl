@@ -29,4 +29,15 @@ build {
       "echo 'Image provisioning completed successfully.'"
     ]
   }
+  post-processor "manifest" {
+    output     = "manifest.json"
+    strip_path = true
+
+    custom_data = {
+      image_name    = var.image_name
+      os            = "Ubuntu 24.04"
+      web_server    = "Nginx"
+      website_title = var.website_title
+    }
+  }
 }

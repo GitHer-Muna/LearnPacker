@@ -13,3 +13,6 @@ packer_cache/
 *.key
 *.pfx
 
+# Generated Packer build manifest
+packer/manifest.json
+packer/manifest.json.lock
