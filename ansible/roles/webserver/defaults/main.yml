@@ -1,0 +1,9 @@
+---
+website_title: "My Packer Golden Image"
+website_message: "This website is running from an Azure VM created using a Packer-built Ubuntu image."
+
+webserver_packages:
+  - nginx
+  - git
+  - curl
+  - jq
