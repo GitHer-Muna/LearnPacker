@@ -1,0 +1,37 @@
+---
+- name: Update APT package cache and install required packages
+  ansible.builtin.apt:
+    name: "{{ webserver_packages }}"
+    state: present
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: Ensure Nginx is enabled and running
+  ansible.builtin.service:
+    name: nginx
+    state: started
+    enabled: true
+
+- name: Deploy custom website
+  ansible.builtin.template:
+    src: index.html.j2
+    dest: /var/www/html/index.html
+    owner: root
+    group: root
+    mode: "0644"
+  notify: Restart Nginx
+
+- name: Apply pending handlers before website verification
+  ansible.builtin.meta: flush_handlers
+
+- name: Verify website responds successfully
+  ansible.builtin.uri:
+    url: http://localhost/
+    method: GET
+    status_code: 200
+    return_content: true
+  register: website_response
+
+- name: Display website verification result
+  ansible.builtin.debug:
+    msg: "Website verification successful: HTTP {{ website_response.status }}"
