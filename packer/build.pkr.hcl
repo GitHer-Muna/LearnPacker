@@ -6,6 +6,7 @@ build {
   ]
 
   provisioner "ansible" {
+    command       = "/usr/bin/ansible-playbook"
     playbook_file = "../ansible/playbook.yml"
     user          = var.ssh_username
     use_proxy     = false
