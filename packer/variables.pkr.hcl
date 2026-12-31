@@ -5,7 +5,7 @@ variable "resource_group_name" {
 
 variable "image_name" {
   type    = string
-  default = "packer-ubuntu-nginx-001"
+  default = "learnpacker-ubuntu2404-ansible-001"
 }
 
 variable "vm_size" {

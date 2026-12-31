@@ -1,0 +1,8 @@
+subscription_id     = "YOUR-AZURE-SUBSCRIPTION-ID"
+resource_group_name = "rg-packer-build"
+vm_name             = "vm-learnpacker-demo"
+vm_size             = "Standard_B1s"
+admin_username      = "azureuser"
+source_image_id     = "PENDING_PACKER_IMAGE_ID"
+allowed_ssh_cidr    = "YOUR_PUBLIC_IP/32"
+ssh_public_key      = "YOUR_FULL_SSH_PUBLIC_KEY"

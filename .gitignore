@@ -16,3 +16,11 @@ packer_cache/
 # Generated Packer build manifest
 packer/manifest.json
 packer/manifest.json.lock
+
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!**/terraform.tfvars.example
+crash.log
+tfplan*

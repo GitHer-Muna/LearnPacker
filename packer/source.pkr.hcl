@@ -21,7 +21,8 @@ source "azure-arm" "ubuntu" {
 
   azure_tags = {
     environment = "learning"
-    project     = "packer-azure-linux-lab"
+    project     = "LearnPacker"
+    component   = "packer-image-build"
     managed_by  = "packer"
   }
 }
